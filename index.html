@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【実務報告書】忘れられる権利の理論と実践的ワークフロー</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Chosen Palette: Academic Professional (Deep Indigo, Slate Gray, Pure White, Crimson for Warning) -->
+    <!-- Application Structure Plan: 
+         1. Cover Page: Formal report title and executive summary.
+         2. Analytical Framework: Detailed breakdown of the Supreme Court's "6 Factors" for balancing interests.
+         3. Interactive Assessment: A specialized calculator for practitioners to evaluate case viability.
+         4. Operational Workflow: Sequential phases for agency implementation, from pre-screening to post-submission monitoring.
+         5. Legal & Risk Governance: Crucial sections on Art. 72 (Lawyer Act) and the "Streisand Effect" (Lumen).
+         6. Appendix: Quick reference checklists for submission quality control.
+    -->
+    <!-- Visualization & Content Choices:
+         - Radar Chart (Chart.js): Visualizing the multi-faceted nature of the "Balancing Test".
+         - Hierarchical Lists: Used for legal criteria to ensure clarity in PDF export.
+         - Contextual Info Boxes: Highlighting "Lawyer Act" risks to prevent non-compliance.
+         - Justification: Acrobat viewers prefer clean, structured vertical scrolling that mimics document pages.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        :root {
+            --report-bg: #ffffff;
+            --section-bg: #fdfdfd;
+            --accent-color: #1e293b;
+        }
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #e2e8f0;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .report-page {
+            background: white;
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 3rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            min-height: 297mm; /* Approximate A4 Aspect */
+        }
+        h1, h2, h3 {
+            font-family: 'Noto Serif JP', serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            margin: 2rem auto;
+        }
+        .legal-box {
+            border-left: 4px solid #1e293b;
+            background: #f8fafc;
+            padding: 1.5rem;
+        }
+        @media print {
+            body { background: white; }
+            .report-page { margin: 0; box-shadow: none; width: 100%; max-width: none; padding: 2rem; }
+            .no-print { display: none; }
+            .page-break { page-break-before: always; }
+        }
+        .step-bubble {
+            width: 32px;
+            height: 32px;
+            background: #1e293b;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="p-0 sm:p-4">
+
+    <div class="no-print fixed top-4 right-4 z-50">
+        <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg shadow-lg flex items-center gap-2 transition-all">
+            <span>🖨️ PDF/印刷用レイアウト</span>
+        </button>
+    </div>
+
+    <!-- PAGE 1: COVER & EXECUTIVE SUMMARY -->
+    <div class="report-page">
+        <div class="border-b-4 border-slate-900 pb-8 mb-12">
+            <p class="text-sm font-bold text-indigo-600 tracking-widest mb-2 uppercase">Research & Operational Framework</p>
+            <h1 class="text-4xl font-bold leading-tight text-slate-900">
+                デジタル空間における「忘れられる権利」の実践的枠組み<br>
+                <span class="text-2xl text-slate-600">検索エンジン削除運用に関する包括的研究報告書（実務者向）</span>
+            </h1>
+        </div>
+
+        <section class="mb-12">
+            <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <span class="w-2 h-8 bg-indigo-600 inline-block"></span>
+                1. エグゼクティブ・サマリー
+            </h2>
+            <div class="text-lg text-slate-700 space-y-4">
+                <p>
+                    インターネット上の情報は「時の壁」を超えて半永久的に保存され、検索エンジンを通じて個人の過去を瞬時に顕在化させる。本報告書は、日本の判例法理に基づく「削除の正当性」を客観的に評価し、適切な削除申請手続を執行するための実践的なワークフローを提示するものである。
+                </p>
+                <p>
+                    特に最高裁判所が示した「比較衡量論」を軸に、プライバシー権と情報の公益性をいかに分析すべきか、また代行業者が直面する法的リスク（弁護士法第72条）への対策について詳述する。
+                </p>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-2 gap-8 mt-16">
+            <div class="bg-slate-50 p-6 rounded-lg">
+                <h3 class="font-bold text-slate-900 mb-2">主要分析項目</h3>
+                <ul class="text-sm space-y-2 text-slate-600">
+                    <li>• 最高裁平成29年決定の6要件分析</li>
+                    <li>• Google法的削除とポリシー削除の選定</li>
+                    <li>• Lumenデータベースによる二次被害防止</li>
+                    <li>• 非弁行為の回避と法的コンプライアンス</li>
+                </ul>
+            </div>
+            <div class="bg-indigo-50 p-6 rounded-lg">
+                <h3 class="font-bold text-indigo-900 mb-2">想定読者</h3>
+                <ul class="text-sm space-y-2 text-indigo-700">
+                    <li>• Webレピュテーション管理実務者</li>
+                    <li>• 企業のコンプライアンス担当者</li>
+                    <li>• 本人による削除申請の支援者</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAGE 2: LEGAL FRAMEWORK & SIMULATOR -->
+    <div class="report-page page-break">
+        <h2 class="text-2xl font-bold mb-6 text-slate-800">2. 最高裁決定に基づく「比較衡量」の理論体系</h2>
+        <p class="mb-8">
+            日本の裁判実務において、検索結果の削除は<strong>「事実を公表されない法的利益」</strong>が<strong>「検索結果を公表する理由」</strong>を優越することが明らかな場合に認められる。
+        </p>
+
+        <div class="legal-box mb-10">
+            <h3 class="font-bold text-slate-900 mb-3">比較衡量における6つの評価軸</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                <div><strong>① 事実の性質：</strong> 犯罪・非行の軽重、病歴、性生活など</div>
+                <div><strong>② 伝達範囲：</strong> 拡散の程度、アクセス容易性</div>
+                <div><strong>③ 当事者の属性：</strong> 公職者か、完全な私人か</div>
+                <div><strong>④ 社会的状況：</strong> 現在の公共の関心事か</div>
+                <div><strong>⑤ 公益性：</strong> 情報公開が社会的に必要か</div>
+                <div><strong>⑥ 経過期間：</strong> 事実発生から現在までの時間</div>
+            </div>
+        </div>
+
+        <div class="bg-slate-100 p-8 rounded-2xl shadow-inner mb-8">
+            <h3 class="text-center font-bold text-slate-700 mb-6">【実践ツール】事案評価シミュレーター</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">事実の性質（プライバシー性）</label>
+                        <input type="range" id="f1" min="1" max="10" value="7" class="w-full h-2 bg-slate-300 rounded-lg appearance-none cursor-pointer accent-indigo-600" oninput="updateScore()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">当事者の私人性</label>
+                        <input type="range" id="f2" min="1" max="10" value="8" class="w-full h-2 bg-slate-300 rounded-lg appearance-none cursor-pointer accent-indigo-600" oninput="updateScore()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">経過期間（時の壁）</label>
+                        <input type="range" id="f3" min="1" max="10" value="6" class="w-full h-2 bg-slate-300 rounded-lg appearance-none cursor-pointer accent-indigo-600" oninput="updateScore()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">公益性の低さ</label>
+                        <input type="range" id="f4" min="1" max="10" value="7" class="w-full h-2 bg-slate-300 rounded-lg appearance-none cursor-pointer accent-indigo-600" oninput="updateScore()">
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+            </div>
+            <div id="statusIndicator" class="mt-6 p-4 rounded-lg text-center font-bold text-sm bg-indigo-100 text-indigo-800">
+                評価スコア: 分析準備完了
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 3: OPERATIONAL WORKFLOW -->
+    <div class="report-page page-break">
+        <h2 class="text-2xl font-bold mb-8 text-slate-800">3. 削除請願の標準実務ワークフロー</h2>
+        
+        <div class="space-y-12">
+            <!-- Phase 1 -->
+            <div class="flex gap-6">
+                <div class="step-bubble">1</div>
+                <div>
+                    <h3 class="font-bold text-xl text-slate-900 mb-2">Phase 1: 事前調査と証拠保全</h3>
+                    <p class="text-slate-600 mb-4 text-sm">
+                        申請の根拠となるURLのリストアップと、現状のスニペット（検索結果の説明文）の証拠化を行う。
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="border p-3 rounded text-xs bg-slate-50">
+                            <strong>☑ URLの特定</strong><br>
+                            「氏名」「氏名+事件名」等のクエリ別URLリスト作成。
+                        </div>
+                        <div class="border p-3 rounded text-xs bg-slate-50">
+                            <strong>☑ タイムスタンプ保全</strong><br>
+                            日時が明示された形式で画面をキャプチャ。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="flex gap-6">
+                <div class="step-bubble">2</div>
+                <div>
+                    <h3 class="font-bold text-xl text-slate-900 mb-2">Phase 2: 削除フォームの選定とロジック構築</h3>
+                    <p class="text-slate-600 mb-4 text-sm">
+                        事案に合わせて最適な申請ルートを選択し、法的根拠を記述する。
+                    </p>
+                    <div class="bg-blue-900 text-white p-4 rounded-lg">
+                        <table class="w-full text-xs">
+                            <thead>
+                                <tr class="border-b border-blue-700">
+                                    <th class="py-2 text-left">申請種別</th>
+                                    <th class="py-2 text-left">対象</th>
+                                    <th class="py-2 text-left">メリット/リスク</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-blue-800">
+                                    <td class="py-2"><strong>法的削除</strong></td>
+                                    <td class="py-2">名誉毀損・プライバシー</td>
+                                    <td class="py-2">広範な対応が可能 / Lumen掲載リスク高</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2"><strong>ポリシー削除</strong></td>
+                                    <td class="py-2">住所・電話番号等</td>
+                                    <td class="py-2">審査が比較的迅速 / 適用範囲が狭い</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="flex gap-6">
+                <div class="step-bubble">3</div>
+                <div>
+                    <h3 class="font-bold text-xl text-slate-900 mb-2">Phase 3: 申請執行と事後モニタリング</h3>
+                    <p class="text-slate-600 mb-4 text-sm">
+                        申請後の進捗を確認し、インデックス削除後のキャッシュクリアまでを完遂させる。
+                    </p>
+                    <div class="border-l-4 border-amber-500 bg-amber-50 p-4 text-xs text-amber-900">
+                        <strong>Lumen確認の徹底：</strong><br>
+                        削除成功後、検索結果下部に表示される「Lumenへの通知」を確認。申請者名が露出していないか、二次的な炎上リスクがないかを精査する。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 4: RISK & COMPLIANCE -->
+    <div class="report-page page-break">
+        <h2 class="text-2xl font-bold mb-8 text-slate-800">4. 法的コンプライアンスとリスク管理</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-6">
+                <div class="bg-red-50 p-6 rounded-xl border border-red-100">
+                    <h3 class="font-bold text-red-900 mb-3 flex items-center gap-2">
+                        <span>⚖️</span> 弁護士法第72条の遵守
+                    </h3>
+                    <p class="text-xs text-red-800 leading-relaxed">
+                        非弁護士（代行業者等）が報酬を得て、特定の権利関係について「交渉」や「代理送信」を行うことは禁止されています。
+                    </p>
+                    <div class="mt-4 p-3 bg-white rounded border border-red-200 text-[11px]">
+                        <strong>セーフティガイドライン：</strong>
+                        <ul class="list-disc ml-4 mt-2">
+                            <li>申請主体はあくまで「本人」とする</li>
+                            <li>業者は技術的アドバイスと資料作成補助に留める</li>
+                            <li>法的な結論の保証や交渉代行は行わない</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-slate-900 text-white p-6 rounded-xl">
+                    <h3 class="font-bold mb-3 flex items-center gap-2">
+                        <span>🛡️</span> ストライサンド効果への対策
+                    </h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        削除要請がきっかけで逆に世間の注目を集め、事態が悪化するリスクを考慮する必要があります。
+                    </p>
+                    <div class="mt-4 text-[11px] space-y-2">
+                        <p><span class="text-indigo-400 font-bold">■ 対策A:</span> 静かな申請（低プロファイル申請）</p>
+                        <p><span class="text-indigo-400 font-bold">■ 対策B:</span> 逆SEO手法との併用による検索順位の自然な押し下げ</p>
+                        <p><span class="text-indigo-400 font-bold">■ 対策C:</span> 炎上時のクライシスコミュニケーション計画の事前策定</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-16 pt-8 border-t border-slate-200">
+            <h2 class="text-lg font-bold mb-4">5. 結論</h2>
+            <p class="text-sm text-slate-700">
+                デジタル空間における忘却は、単なる技術的削除ではなく、法的・社会的・心理的なバランスの結晶である。実務者は、個別の事案を「最高裁の物差し」で客観的に測定し、本人の権利を最大限保護しつつ、社会的公正を損なわない倫理的かつ戦略的なアプローチが求められる。
+            </p>
+        </div>
+
+        <footer class="mt-20 text-center text-xs text-slate-400">
+            © 2026 Research Report on the Right to be Forgotten. All Rights Reserved. <br>
+            ※ 本報告書は法的助言ではなく、実務的なフレームワークの提供を目的としています。
+        </footer>
+    </div>
+
+    <script>
+        let chart = null;
+
+        function initChart() {
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            chart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['事実の性質', '私人性', '時の経過', '公益性の低さ', '情報の限定性'],
+                    datasets: [{
+                        label: '削除可能性スコア',
+                        data: [7, 8, 6, 7, 5],
+                        backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                        borderColor: 'rgba(79, 70, 229, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(79, 70, 229, 1)',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 10,
+                            ticks: { display: false },
+                            grid: { color: '#e2e8f0' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+            updateScore();
+        }
+
+        function updateScore() {
+            const vals = [
+                parseInt(document.getElementById('f1').value),
+                parseInt(document.getElementById('f2').value),
+                parseInt(document.getElementById('f3').value),
+                parseInt(document.getElementById('f4').value),
+                5 // Static secondary factor for balance
+            ];
+
+            chart.data.datasets[0].data = vals;
+            chart.update();
+
+            const avg = vals.reduce((a,b) => a+b, 0) / vals.length;
+            const indicator = document.getElementById('statusIndicator');
+            
+            if (avg > 7) {
+                indicator.textContent = `判定：削除の蓋然性が高い (Score: ${avg.toFixed(1)})`;
+                indicator.className = "mt-6 p-4 rounded-lg text-center font-bold text-sm bg-green-100 text-green-800";
+            } else if (avg > 5) {
+                indicator.textContent = `判定：比較衡量が必要な境界事案 (Score: ${avg.toFixed(1)})`;
+                indicator.className = "mt-6 p-4 rounded-lg text-center font-bold text-sm bg-indigo-100 text-indigo-800";
+            } else {
+                indicator.textContent = `判定：削除の難易度が高い (Score: ${avg.toFixed(1)})`;
+                indicator.className = "mt-6 p-4 rounded-lg text-center font-bold text-sm bg-red-100 text-red-800";
+            }
+        }
+
+        window.onload = initChart;
+    </script>
+</body>
+</html>
